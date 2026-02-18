@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YAS/TIGO - Non-Expiry Data Plans</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .header-text {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .logo {
+      background: #1e3a8a;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      font-size: 2rem;
+      font-weight: bold;
+      width: 100%;    }
+
+    .logo span {
+      color: #fbbf24;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .plan-item {
+      background: #fef3c7;
+      padding: 1rem;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-left: 4px solid #f59e0b;
+      transition: transform 0.2s;
+    }
+
+    .plan-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .checkmark {
+      background: #22c55e;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-left: 0.5rem;
+    }
+
+    .highlight-box {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .highlight-blue {
+      background: #1e3a8a;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex: 1;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .highlight-green {
+      background: #22c55e;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex: 1;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .purchase-info {
+      background: #f8fafc;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .ussd-code {
+      background: #1e3a8a;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 1.3rem;
+      display: inline-block;
+      margin: 0.25rem;
+    }
+
+    /* Contact Section Styles */
+    .contact-section {
+      margin-top: 2.5rem;
+      padding: 2rem;      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      border-radius: 15px;
+      color: white;
+    }
+
+    .contact-section h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.2s, background 0.2s;
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-value {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-link:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    @media (max-width: 600px) {
+      .header-text {
+        font-size: 1.1rem;
+      }
+      
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .plan-item {
+        font-size: 1rem;
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-text">
+      Data yako haijaisha kamwe - nunua leo, tumia kesho, wiki ijayo, hata mwaka ujao!<br>
+      Hakuna pressure ya expiry date.<br>
+      Stay connected bila kikomo!
+    </div>
+    <div class="logo">
+      YAS<span>/</span>tigo
+    </div>
+
+    <div class="plans-grid">
+      <div class="plan-item">
+        <span>1 GB TZS 1,700</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>2 GB TZS 3,800</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>3 GB TZS 5,700</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>4 GB TZS 7,600</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>5 GB TZS 11,400</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>6 GB TZS 9,500</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>7 GB TZS 15,200</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>8 GB TZS 13,300</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>9 GB TZS 17,100</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>10 GB TZS 19,000</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>11 GB TZS 20,900</span>
+        <span class="checkmark">✓</span>
+      </div>      <div class="plan-item">
+        <span>12 GB TZS 22,800</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>13 GB TZS 24,700</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>14 GB TZS 26,600</span>
+        <span class="checkmark">✓</span>
+      </div>
+      <div class="plan-item">
+        <span>15 GB TZS 28,500</span>
+        <span class="checkmark">✓</span>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-blue">Non-Expiry GBs</div>
+      <div class="highlight-green">Haraka zaidi</div>
+    </div>
+
+    <div class="purchase-info">
+      Nunua sasa kupitia<br>
+      <span class="ussd-code">*150*150#</span>
+      au
+      <span class="ussd-code">*150*5#</span>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div class="contact-section">
+      <h2>📞 Wasiliana Nasi</h2>
+      
+      <div class="contact-grid">
+        <!-- Phone -->
+        <a href="tel:+255705414433" class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-label">Simu</div>
+          <div class="contact-value">+255 705 414 433</div>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/254705414433" class="contact-item" target="_blank">
+          <div class="contact-icon">💬</div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+254 705 414 433</div>
+        </a>
+
+        <!-- Email -->        <a href="mailto:sultankeylima@gmail.com" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">sultankeylima@gmail.com</div>
+        </a>
+
+        <!-- Location -->
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label">Eneo</div>
+          <div class="contact-value">Dar es Salaam</div>
+        </div>
+      </div>
+
+      <!-- Social Media Links (Optional - Add yours if you have) -->
+      <div class="social-links">
+        <a href="#" class="social-link" onclick="alert('Add your Facebook page link in the code!'); return false;">
+          <span>📘</span> Facebook
+        </a>
+        <a href="#" class="social-link" onclick="alert('Add your Instagram link in the code!'); return false;">
+          <span>📷</span> Instagram
+        </a>
+        <a href="#" class="social-link" onclick="alert('Add your Twitter link in the code!'); return false;">
+          <span>🐦</span> Twitter
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
